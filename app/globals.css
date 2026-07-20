@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
-body{
-  background-color: #010101;
-}
+
 .box{
   height: 100px;
   width: 100px;
