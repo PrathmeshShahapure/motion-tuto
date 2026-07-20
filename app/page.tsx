@@ -1,26 +1,24 @@
 "use client"
-import { motion, useMotionValue }  from "motion/react";
-import { ChangeEvent } from "react";
+import { motion, useMotionValue ,useTransform}  from "motion/react";
 
 export default function Home() {
- 
-  const scale = useMotionValue(1);
-  const handleSize = (e:ChangeEvent<HTMLInputElement>) => { 
-  scale.set(parseFloat(e.target.value))
-  }
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const backgroundColor = useTransform(
+    x,
+    [-100, 0, 100],
+    ["red", "yellow", "green"],
+  );
+
   return (
     <div className="flex flex-col justify-center items-center min-h-screen space-y-10">
       <motion.div
-        className="box " style={{ scale }} />
-      
-      <div className="mt-10">
-        <input onChange={handleSize} type="range"
-          defaultValue={1}
-          min={0.5}
-          max={5}
-          step={0.01}
-        />
-      </div>
+        drag
+        dragConstraints={{ left: -200, right: 300 }}
+        style={{ x, y, backgroundColor }}
+        className="box "
+      />
     </div>
   );
 }
